@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Minimalist Tasarım</title>
+    <meta name="description" content="Tasarım, kod ve yaratıcılık üzerine düşünceler">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text">Blog</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Ana Sayfa</a>
+                <a href="blog.html" class="nav-link">Yazılar</a>
+                <button class="theme-btn" onclick="toggleTheme()" aria-label="Tema değiştir">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                        </path>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div id="authContainer"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+
+            <div class="hero-content">
+                <span class="hero-badge animate-fade-in">Minimalist Blog</span>
+                <h1 class="hero-title animate-fade-in delay-1">
+                    Düşünceler, <span class="gradient-text">Kod</span> ve Tasarım
+                </h1>
+                <p class="hero-description animate-fade-in delay-2">
+                    Frontend geliştirme, UI/UX tasarım ve modern web teknolojileri üzerine derinlemesine yazılar.
+                </p>
+                <div class="scroll-indicator animate-fade-in delay-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M19 12l-7 7-7-7"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Post -->
+        <section class="section">
+            <div class="container">
+                <span class="section-label animate-fade-in">Öne Çıkan</span>
+                <a href="posts/tasarimda-minimalizm.html" class="card card-featured animate-fade-in delay-1">
+                    <div class="card-content">
+                        <div class="tags">
+                            <span class="tag">Tasarım</span>
+                            <span class="tag">UX</span>
+                            <span class="tag">Minimalizm</span>
+                        </div>
+                        <h2 class="card-title card-title-lg">Tasarımda Minimalizm: Az Çoktur</h2>
+                        <p class="card-excerpt">
+                            Minimalist tasarım felsefesi, gereksiz öğeleri ortadan kaldırarak özün ön plana çıkmasını
+                            sağlar. Bu yazıda minimalizmin temel prensiplerini keşfediyoruz.
+                        </p>
+                        <div class="card-meta">
+                            <div class="meta-info">
+                                <span class="meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    3 Ocak 2026
+                                </span>
+                                <span class="meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    5 dk
+                                </span>
+                            </div>
+                            <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-hover-gradient"></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- All Posts -->
+        <section class="section">
+            <div class="container">
+                <span class="section-label muted animate-fade-in">Tüm Yazılar</span>
+
+                <!-- User Posts (dynamically loaded) -->
+                <div id="userPostsContainer" class="posts-grid" style="margin-bottom: 1.5rem;"></div>
+
+                <div class="posts-grid">
+                    <!-- Post 1 -->
+                    <a href="posts/react-server-components.html" class="card animate-fade-in delay-1">
+                        <div class="card-content">
+                            <div class="tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Next.js</span>
+                                <span class="tag">Performance</span>
+                            </div>
+                            <h3 class="card-title">React Server Components Derinlemesine</h3>
+                            <p class="card-excerpt">
+                                RSC, React ekosisteminde devrim niteliğinde bir yenilik. Server ve client arasındaki
+                                sınırları yeniden tanımlıyor.
+                            </p>
+                            <div class="card-meta">
+                                <div class="meta-info">
+                                    <span class="meta-item">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                        </svg>
+                                        2 Ocak 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                        8 dk
+                                    </span>
+                                </div>
+                                <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-hover-gradient"></div>
+                    </a>
+
+                    <!-- Post 2 -->
+                    <a href="posts/typescript-tips.html" class="card animate-fade-in delay-2">
+                        <div class="card-content">
+                            <div class="tags">
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Tips</span>
+                            </div>
+                            <h3 class="card-title">TypeScript İpuçları ve Püf Noktaları</h3>
+                            <p class="card-excerpt">
+                                Günlük geliştirmede işinize yarayacak TypeScript teknikleri ve best practice'ler.
+                            </p>
+                            <div class="card-meta">
+                                <div class="meta-info">
+                                    <span class="meta-item">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                        </svg>
+                                        1 Ocak 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                        6 dk
+                                    </span>
+                                </div>
+                                <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-hover-gradient"></div>
+                    </a>
+
+                    <!-- Post 3 -->
+                    <a href="posts/tailwind-best-practices.html" class="card animate-fade-in delay-3">
+                        <div class="card-content">
+                            <div class="tags">
+                                <span class="tag">CSS</span>
+                                <span class="tag">Tailwind</span>
+                                <span class="tag">Frontend</span>
+                            </div>
+                            <h3 class="card-title">Tailwind CSS Best Practices</h3>
+                            <p class="card-excerpt">
+                                Tailwind CSS ile temiz, sürdürülebilir ve performanslı stil yazmanın yolları.
+                            </p>
+                            <div class="card-meta">
+                                <div class="meta-info">
+                                    <span class="meta-item">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                        </svg>
+                                        31 Aralık 2025
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                        4 dk
+                                    </span>
+                                </div>
+                                <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-hover-gradient"></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Cenk Gevgili © 2026</p>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/posts.js"></script>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="delete-modal-overlay" id="deletePostModal">
+        <div class="delete-modal">
+            <h3>Yazıyı silmek istediğinize emin misiniz?</h3>
+            <p>Bu işlem geri alınamaz. Yazınız kalıcı olarak silinecektir.</p>
+            <div class="delete-modal-actions">
+                <button class="btn-cancel" onclick="hideDeletePostModal()">İptal</button>
+                <button class="btn-confirm-delete" onclick="confirmDeletePost()">Sil</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

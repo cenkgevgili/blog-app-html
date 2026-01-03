@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasarımda Minimalizm: Az Çoktur | Blog</title>
+    <meta name="description"
+        content="Minimalist tasarım felsefesi, gereksiz öğeleri ortadan kaldırarak özün ön plana çıkmasını sağlar.">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/post.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <nav class="nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text">Blog</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">Ana Sayfa</a>
+                <a href="../blog.html" class="nav-link">Yazılar</a>
+                <button class="theme-btn" onclick="toggleTheme()" aria-label="Tema değiştir">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                        </path>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div id="authContainer"></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Reading Progress -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <main>
+        <article class="post">
+            <div class="post-container">
+                <!-- Back Button -->
+                <a href="../blog.html" class="back-btn animate-fade-in">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Geri
+                </a>
+
+                <!-- Post Header -->
+                <header class="post-header animate-fade-in delay-1">
+                    <div class="tags">
+                        <span class="tag">Tasarım</span>
+                        <span class="tag">UX</span>
+                        <span class="tag">Minimalizm</span>
+                    </div>
+
+                    <h1 class="post-title">Tasarımda Minimalizm: Az Çoktur</h1>
+
+                    <p class="post-excerpt">
+                        Minimalist tasarım felsefesi, gereksiz öğeleri ortadan kaldırarak özün ön plana çıkmasını
+                        sağlar. Bu yazıda minimalizmin temel prensiplerini keşfediyoruz.
+                    </p>
+
+                    <div class="post-meta">
+                        <div class="meta-info">
+                            <span class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                3 Ocak 2026
+                            </span>
+                            <span class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                5 dk okuma
+                            </span>
+                        </div>
+                        <button class="share-btn" onclick="sharePost()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Post Content -->
+                <div class="post-content animate-fade-in delay-2">
+                    <p>Minimalizm, sadece bir tasarım trendi değil, bir düşünce biçimidir. Her öğenin bir amacı olmalı,
+                        yoksa orada bulunmamalıdır.</p>
+
+                    <h2>Temel Prensipler</h2>
+
+                    <h3>1. Beyaz Alan Kullanımı</h3>
+                    <p>Beyaz alan (negative space), tasarımın nefes almasını sağlar. Öğeler arasındaki boşluk, görsel
+                        hiyerarşiyi güçlendirir ve kullanıcının dikkatini önemli noktalara yönlendirir.</p>
+                    <p>Çoğu tasarımcı beyaz alanı "boş alan" olarak görür ve doldurmaya çalışır. Oysa beyaz alan,
+                        tasarımın en güçlü araçlarından biridir.</p>
+
+                    <h3>2. Tipografi Odaklı Tasarım</h3>
+                    <p>Güçlü tipografi, görsel öğelere olan ihtiyacı azaltır. Doğru font seçimi ve boyutlandırma,
+                        mesajınızı net bir şekilde iletir.</p>
+                    <p>Tipografi seçerken dikkat edilmesi gerekenler:</p>
+                    <ul>
+                        <li>Okunabilirlik her zaman öncelikli olmalı</li>
+                        <li>Font ailesi sayısını minimum tutun (2-3 yeterli)</li>
+                        <li>Hiyerarşi için boyut ve ağırlık farklılıklarını kullanın</li>
+                        <li>Satır yüksekliği ve harf aralığına dikkat edin</li>
+                    </ul>
+
+                    <h3>3. Renk Paleti Sınırlaması</h3>
+                    <p>İki veya üç renk yeterlidir. Sınırlı palet, tutarlılık ve sofistike bir görünüm sağlar. Renk
+                        seçiminde:</p>
+                    <ul>
+                        <li>Ana renk: Marka kimliğini yansıtan</li>
+                        <li>Nötr renkler: Arka plan ve metin için</li>
+                        <li>Vurgu rengi: Dikkat çekmek istediğiniz öğeler için</li>
+                    </ul>
+
+                    <h2>Minimalizmin Faydaları</h2>
+                    <p>Minimalist tasarım sadece estetik değil, fonksiyonel faydalar da sağlar:</p>
+                    <ul>
+                        <li><strong>Daha hızlı yükleme:</strong> Daha az öğe, daha hızlı sayfa</li>
+                        <li><strong>Daha iyi odaklanma:</strong> Kullanıcı dikkatini dağıtmaz</li>
+                        <li><strong>Kolay bakım:</strong> Basit tasarımlar güncellemesi kolaydır</li>
+                        <li><strong>Zamansız görünüm:</strong> Trendlere bağlı kalmaz</li>
+                    </ul>
+
+                    <h2>Sonuç</h2>
+                    <p>Minimalizm, karmaşıklığı azaltarak kullanıcı deneyimini iyileştirir. Unutmayın: Her piksel bir
+                        amaç taşımalı. Eğer bir öğenin neden orada olduğunu açıklayamıyorsanız, muhtemelen orada
+                        olmamalıdır.</p>
+                    <p>Dieter Rams'ın dediği gibi: <em>"İyi tasarım, mümkün olduğunca az tasarımdır."</em></p>
+                </div>
+
+                <!-- Post Footer -->
+                <footer class="post-footer animate-fade-in delay-3">
+                    <a href="../blog.html" class="btn btn-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        Tüm Yazılar
+                    </a>
+                    <button class="btn btn-ghost" onclick="sharePost()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        Paylaş
+                    </button>
+                </footer>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Minimalist tasarım ile oluşturuldu. © 2026</p>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/post.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+
+</html>
